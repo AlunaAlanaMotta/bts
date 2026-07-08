@@ -1,0 +1,384 @@
+.root {
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+@media (pointer: fine) {
+  .root {
+    cursor: none;
+  }
+}
+
+/* ---------- Intro ---------- */
+
+.introSection {
+  position: relative;
+  height: 100vh;
+}
+
+.introSticky {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, var(--bg2), var(--bg) 70%);
+}
+
+.introContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 6vw;
+  gap: 1.6rem;
+}
+
+.introTitle {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(4.6rem, 18vw, 12.5rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ink);
+  text-shadow: 0 12px 50px rgba(0, 0, 0, 0.65), 0 2px 12px rgba(0, 0, 0, 0.5);
+  will-change: transform, opacity;
+  transition: opacity 900ms ease, transform 900ms ease;
+}
+
+.introSubtitle {
+  margin: 0;
+  max-width: 38rem;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3.1vw, 1.85rem);
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+  transition: opacity 800ms ease, transform 800ms ease;
+}
+
+.introImageWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  will-change: transform, opacity;
+  transition: opacity 1100ms ease, transform 1100ms ease;
+}
+
+.introImage {
+  object-fit: cover;
+  /* mantém a parte de cima (rostos) visível em vez de cortar no centro */
+  object-position: 50% 15%;
+}
+
+.introScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(65% 60% at 50% 50%, rgba(11, 7, 20, 0.88), transparent 78%);
+}
+
+/* ---------- Cena (membro) ---------- */
+
+.scene {
+  position: relative;
+  height: 260vh;
+}
+
+.stickyWrap {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    38vmax 38vmax at 50% 50%,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    transparent 70%
+  );
+  /* opacidade é controlada via JS (ligada ao scroll); a escala "respira" sozinha */
+  will-change: opacity, transform;
+  animation: glowBreathe 7s ease-in-out infinite;
+}
+
+@keyframes glowBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.beam {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 70%, transparent) 50%,
+    transparent 100%
+  );
+  will-change: opacity;
+}
+
+.beamLeft {
+  left: 32%;
+}
+
+.beamRight {
+  right: 32%;
+}
+
+.particleField {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(0.5px);
+  background: var(--accent);
+  animation-name: particleDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes particleDrift {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-34px) scale(1);
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(-68px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.marker {
+  position: absolute;
+  top: clamp(20px, 4vh, 40px);
+  left: clamp(20px, 4vw, 48px);
+  z-index: 3;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 75%, var(--muted));
+  will-change: opacity;
+}
+
+.stageInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.portraitFloat {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  /* estado de repouso caso a animação seja desativada (reduced-motion) */
+  transform: translate(-50%, -50%);
+  animation: floatBob 8s ease-in-out infinite;
+}
+
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(-6px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(6px);
+  }
+}
+
+@keyframes floatBobMobile {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.textPanel {
+  position: absolute;
+  top: 50%;
+  width: min(30vw, 420px);
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.textPanelLeft {
+  left: 7%;
+}
+
+.textPanelRight {
+  right: 7%;
+  text-align: right;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.realName {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: var(--muted);
+}
+
+.bio {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.metaRow {
+  display: flex;
+  gap: 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.textPanelRight .metaRow {
+  justify-content: flex-end;
+}
+
+.metaItem {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--accent) 70%, var(--muted));
+}
+
+.profileLink {
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.profileLink:hover,
+.profileLink:focus-visible {
+  border-color: currentColor;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 700px) {
+  .stageInner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    padding: 0 6vw;
+  }
+
+  .portraitFloat {
+    position: static;
+    transform: none;
+    animation: floatBobMobile 8s ease-in-out infinite;
+  }
+
+  .textPanel,
+  .textPanelLeft,
+  .textPanelRight {
+    position: static;
+    width: 100%;
+    max-width: 30rem;
+    text-align: center;
+  }
+
+  .textPanelRight .metaRow {
+    justify-content: center;
+  }
+
+  .metaRow {
+    justify-content: center;
+  }
+
+  .beamLeft {
+    left: 18%;
+  }
+
+  .beamRight {
+    right: 18%;
+  }
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .textPanel,
+  .glow,
+  .beam,
+  .marker,
+  .introTitle,
+  .introSubtitle,
+  .introImageWrap,
+  .profileLink {
+    transition: none !important;
+  }
+
+  .portraitFloat,
+  .glow {
+    animation: none !important;
+  }
+
+  .particleField {
+    display: none;
+  }
+}

@@ -1,0 +1,111 @@
+.section {
+  --accent: #8b7cf6;
+
+  padding: 12vh 6vw 14vh;
+  background: var(--bg);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.headline {
+  margin: 0 auto 5rem;
+  max-width: 36rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: var(--ink);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.card:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--muted), transparent);
+  opacity: 0.25;
+}
+
+.card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  animation: cardGlow 1.6s ease-out forwards;
+}
+
+@keyframes cardGlow {
+  0% {
+    box-shadow: 0 0 0px transparent;
+  }
+  55% {
+    box-shadow: 0 0 40px -10px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 20px -14px var(--accent);
+  }
+}
+
+.number {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--muted);
+}
+
+.sublabel {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: 0 0 20px -14px var(--accent);
+  }
+}

@@ -1,0 +1,142 @@
+/* ---------- Desktop (scroll horizontal pinado) ---------- */
+
+.section {
+  position: relative;
+  height: 400vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  /* respiro: desloca o conjunto (rail + cards) levemente abaixo do centro puro do viewport */
+  margin-top: 6vh;
+}
+
+.rail {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1px;
+  z-index: 0;
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.railDot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: opacity, background-color;
+}
+
+.track {
+  position: relative;
+  z-index: 1;
+  /* inline-flex encolhe a caixa ao conteúdo real (soma dos cards);
+     como flex "block" ela esticaria para 100% do pai e o trackWidth medido
+     nunca refletiria o conteúdo que overflow, travando o scroll horizontal */
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  will-change: transform;
+}
+
+.card {
+  flex: 0 0 auto;
+  width: min(72vw, 560px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 2.2rem;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg2) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--accent) 45%, transparent);
+  will-change: transform, opacity;
+}
+
+.cardYear {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--ink);
+}
+
+.cardDescription {
+  margin: 0;
+  font-family: var(--font-body), sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Mobile (lista vertical com scroll-reveal) ---------- */
+
+.mobileSection {
+  position: relative;
+  padding: 14vh 6vw;
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+}
+
+.mobileList {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 40rem;
+}
+
+.mobileCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.8rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg2) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: opacity 700ms ease, transform 700ms ease;
+  will-change: opacity, transform;
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileCard {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,53 @@
+.cursorPosition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursorDot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  transform: scale(1);
+  transition: transform 260ms ease;
+}
+
+.cursorDot::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gold) 55%, transparent), transparent 70%);
+  filter: blur(1px);
+}
+
+.cursorDot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+}
+
+/* a estrela cresce quando qualquer elemento marcado como "card" está sob o mouse,
+   em qualquer lugar da página — daí o :has() a partir do body */
+body:has([data-cursor-hover]:hover) .cursorDot {
+  transform: scale(1.8);
+}
+
+@media (pointer: coarse) {
+  .cursorPosition {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursorDot {
+    transition: none;
+  }
+}

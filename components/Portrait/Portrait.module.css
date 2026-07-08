@@ -1,0 +1,79 @@
+.portrait {
+  position: relative;
+  width: min(44vmin, 480px);
+  height: min(58vmin, 640px);
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--accent) 45%, var(--bg2)),
+    var(--bg2) 75%
+  );
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.lg {
+  width: min(52vmin, 560px);
+  height: min(66vmin, 720px);
+}
+
+.portraitImageBox {
+  position: absolute;
+  inset: 0;
+}
+
+.portraitImage {
+  /* "contain" preserva a imagem inteira; a área sobrando mostra o gradiente do .portrait atrás */
+  object-fit: contain;
+}
+
+.portraitScrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(4, 2, 10, 0.85));
+}
+
+.portraitCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding-bottom: 12%;
+}
+
+.portraitName {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.4vmin, 2.2rem);
+  line-height: 1;
+}
+
+.portraitHangul {
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(0.75rem, 1.6vmin, 0.95rem);
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .portrait {
+    width: 74vmin;
+    height: 92vmin;
+  }
+
+  .lg {
+    width: 84vmin;
+    height: 104vmin;
+  }
+}
